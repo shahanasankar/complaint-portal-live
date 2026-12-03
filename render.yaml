@@ -1,0 +1,17 @@
+# Optional Render blueprint for the API (set MONGO_URI, JWT_SECRET, CLIENT_URL in the dashboard)
+services:
+  - type: web
+    name: complaint-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
